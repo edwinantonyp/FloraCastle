@@ -24,7 +24,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--bg) url("../images/site-background.svg") center top / cover fixed;
   color: var(--text);
   font-family: "Gill Sans", "Trebuchet MS", sans-serif;
   line-height: 1.6;
