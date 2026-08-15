@@ -5,7 +5,7 @@
 // The password below is stored as a SHA-256 hash (not plaintext) so it isn't readable
 // at a glance in the source, but it is still verifiable/bypassable client-side by anyone
 // who inspects this file closely — hashing alone does not make this secure.
-const ADMIN_PASSWORD_HASH = "2cdf34b1b113a1f17068230c0d2a0548882515c9a6b7373a6426577a3e887c00";
+const ADMIN_PASSWORD_HASH = "69FFB2119B9CDEC1488A7DE72641E2DA836F7A83194F34B72C2AB1109ED342D6";
 const ADMIN_SESSION_KEY = "FloraCastle_admin_session";
 
 async function sha256Hex(text) {
@@ -40,7 +40,7 @@ function setupAdminLoginGate(onUnlock) {
     e.preventDefault();
     const value = document.getElementById("admin-password").value;
     const hash = await sha256Hex(value);
-    if (hash === ADMIN_PASSWORD_HASH) {
+    if (hash === ADMIN_PASSWORD_HASH.toLowerCase()) {
       sessionStorage.setItem(ADMIN_SESSION_KEY, "true");
       loginError.textContent = "";
       showPanel();
