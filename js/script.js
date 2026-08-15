@@ -127,7 +127,7 @@ function renderProductCard(product) {
       <div class="product-body">
         <h3>${product.name}</h3>
         <p>${product.shortDescription || ""}</p>
-        <p class="price">$${product.price.toFixed(2)}</p>
+        <p class="price">₹${product.price.toFixed(2)}</p>
         <div class="product-actions">
           <button class="btn btn-outline btn-add-cart" data-id="${product.id}" data-name="${product.name}" data-price="${product.price}" data-img="${firstImage}">Add to Cart</button>
           <button class="btn btn-primary btn-buy-now" data-id="${product.id}" data-name="${product.name}" data-price="${product.price}" data-img="${firstImage}">Buy Now</button>
@@ -283,13 +283,13 @@ function renderCartPage(cartList) {
             <button class="qty-increase" data-id="${item.id}" aria-label="Increase quantity">&plus;</button>
           </div>
         </div>
-        <p class="price" style="margin:0;">$${(item.price * item.qty).toFixed(2)}</p>
+        <p class="price" style="margin:0;">₹${(item.price * item.qty).toFixed(2)}</p>
         <button class="remove-item" data-id="${item.id}">Remove</button>
       `;
       cartList.appendChild(row);
     });
 
-    if (totalEl) totalEl.textContent = `$${total.toFixed(2)}`;
+    if (totalEl) totalEl.textContent = `₹${total.toFixed(2)}`;
 
     cartList.querySelectorAll(".qty-decrease").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -342,12 +342,12 @@ function initCheckoutPage(listEl) {
             <h3 style="margin:0 0 0.3rem;">${item.name}</h3>
             <p style="margin:0; color:var(--text-muted);">Qty: ${item.qty}</p>
           </div>
-          <p class="price" style="margin:0;">$${(item.price * item.qty).toFixed(2)}</p>
+          <p class="price" style="margin:0;">₹${(item.price * item.qty).toFixed(2)}</p>
         </div>
       `;
     })
     .join("");
-  if (totalEl) totalEl.textContent = `$${total.toFixed(2)}`;
+  if (totalEl) totalEl.textContent = `₹${total.toFixed(2)}`;
 
   const cardFields = document.getElementById("card-payment-fields");
   const paymentLabels = { card: "Credit / Debit Card", cod: "Cash on Delivery" };

@@ -79,7 +79,7 @@ async function renderOrdersList() {
               </div>
             </div>
             <div style="display:flex; flex-direction:column; align-items:flex-end; gap:0.7rem;">
-              <span class="price" style="margin:0;">$${order.total.toFixed(2)}</span>
+              <span class="price" style="margin:0;">₹${order.total.toFixed(2)}</span>
               <div style="display:flex; align-items:center; gap:0.7rem;">
                 <select class="payment-status-select" data-id="${order.id}">
                   ${PAYMENT_STATUSES.map((s) => `<option value="${s}" ${s === (order.paymentStatus || "Unpaid") ? "selected" : ""}>${s}</option>`).join("")}
@@ -170,7 +170,7 @@ function csvCell(value) {
 function downloadOrdersCsv(orders, filename) {
   const headers = ["Order ID", "Date", "Status", "Payment Method", "Payment Status", "Customer Name", "Email", "Phone", "Address", "City", "ZIP", "Notes", "Items", "Total"];
   const rows = orders.map((order) => {
-    const itemsSummary = order.items.map((item) => `${item.qty} x ${item.name} @ $${item.price.toFixed(2)}`).join("; ");
+    const itemsSummary = order.items.map((item) => `${item.qty} x ${item.name} @ ₹${item.price.toFixed(2)}`).join("; ");
     return [
       order.id,
       new Date(order.date).toLocaleString(),

@@ -185,7 +185,7 @@ function renderActiveCategorySection() {
         <img src="${p.images[0] || ""}" alt="${p.name}">
         <div>
           <strong>${p.name}</strong>
-          <div style="color:var(--text-muted); font-size:0.85rem;">$${p.price.toFixed(2)}</div>
+          <div style="color:var(--text-muted); font-size:0.85rem;">₹${p.price.toFixed(2)}</div>
         </div>
         <button class="btn btn-outline admin-edit-btn" data-id="${p.id}">Edit</button>
         <button class="btn btn-outline admin-delete-btn" data-id="${p.id}">Delete</button>
@@ -258,7 +258,7 @@ function openProductModal(product, defaultCategory) {
           </select>
         </div>
         <div class="form-group">
-          <label for="p-price">Price ($)</label>
+          <label for="p-price">Price (₹)</label>
           <input type="number" id="p-price" min="0" step="0.01" required value="${isEdit ? product.price : ""}">
         </div>
         <div class="form-group">
