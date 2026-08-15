@@ -4,16 +4,6 @@ let activeCategory = null;
 document.addEventListener("DOMContentLoaded", () => {
   setupAdminLoginGate(() => Promise.all([initializeCategories(), initializeProducts()]).then(renderAdminUI).catch(handleCategoryError));
 
-  document.getElementById("admin-reset")?.addEventListener("click", async () => {
-    if (confirm("Reset the store back to the original demo categories and products? This removes any categories or products you added or edited.")) {
-      await resetProductsToDefault();
-      await resetCategoriesToDefault();
-      activeCategory = null;
-      renderAdminUI();
-      showToast("Store reset to defaults");
-    }
-  });
-
   document.getElementById("admin-new-category-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const input = document.getElementById("admin-new-category-name");
