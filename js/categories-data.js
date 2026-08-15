@@ -30,6 +30,20 @@ function saveCategories(categories) {
   localStorage.setItem(CATEGORIES_KEY, JSON.stringify(categories));
 }
 
+async function throwCategoryRequestError(response, action) {
+  let details = "";
+  try {
+    const payload = await response.json();
+    details = payload.message || payload.hint || "";
+  } catch {
+    // The HTTP status is still useful when Supabase does not return JSON.
+  }
+  if (response.status === 404 && details.includes("public.categories")) {
+    throw new Error("Categories table is missing in Supabase. Run the category repair SQL in SUPABASE_SETUP.md.");
+  }
+  throw new Error(`${action} (${response.status})${details ? `: ${details}` : ""}`);
+}
+
 async function initializeCategories() {
   if (!hasSupabaseConfig()) return getCategories();
   const response = await fetch(`${SUPABASE_URL}/rest/v1/categories?select=key,label&order=label`, {
@@ -38,7 +52,7 @@ async function initializeCategories() {
       Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
     },
   });
-  if (!response.ok) throw new Error(`Categories request failed (${response.status})`);
+  if (!response.ok) await throwCategoryRequestError(response, "Categories request failed");
   const categories = await response.json();
   saveCategories(categories);
   return categories;
@@ -68,7 +82,7 @@ async function addCategory(label) {
       },
       body: JSON.stringify(newCategory),
     });
-    if (!response.ok) throw new Error(`Category save failed (${response.status})`);
+    if (!response.ok) await throwCategoryRequestError(response, "Category save failed");
   }
   categories.push(newCategory);
   saveCategories(categories);
@@ -81,7 +95,7 @@ async function deleteCategory(key) {
       method: "DELETE",
       headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
     });
-    if (!response.ok) throw new Error(`Category delete failed (${response.status})`);
+    if (!response.ok) await throwCategoryRequestError(response, "Category delete failed");
   }
   saveCategories(getCategories().filter((c) => c.key !== key));
 }
@@ -92,7 +106,7 @@ async function resetCategoriesToDefault() {
       method: "DELETE",
       headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
     });
-    if (!response.ok) throw new Error(`Category reset failed (${response.status})`);
+    if (!response.ok) await throwCategoryRequestError(response, "Category reset failed");
     const insertResponse = await fetch(`${SUPABASE_URL}/rest/v1/categories`, {
       method: "POST",
       headers: {
@@ -102,7 +116,7 @@ async function resetCategoriesToDefault() {
       },
       body: JSON.stringify(DEFAULT_CATEGORIES),
     });
-    if (!insertResponse.ok) throw new Error(`Default categories save failed (${insertResponse.status})`);
+    if (!insertResponse.ok) await throwCategoryRequestError(insertResponse, "Default categories save failed");
   }
   saveCategories(DEFAULT_CATEGORIES.map((c) => ({ ...c })));
 }

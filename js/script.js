@@ -353,8 +353,10 @@ function initCheckoutPage(listEl) {
   const paymentLabels = { card: "Credit / Debit Card", cod: "Cash on Delivery" };
 
   const toggleCardFields = () => {
-    const method = document.querySelector('input[name="payment-method"]:checked').value;
-    cardFields.style.display = method === "card" ? "block" : "none";
+    const selectedPayment = document.querySelector('input[name="payment-method"]:checked');
+    if (cardFields && selectedPayment) {
+      cardFields.style.display = selectedPayment.value === "card" ? "block" : "none";
+    }
   };
   document.querySelectorAll('input[name="payment-method"]').forEach((radio) => {
     radio.addEventListener("change", toggleCardFields);
